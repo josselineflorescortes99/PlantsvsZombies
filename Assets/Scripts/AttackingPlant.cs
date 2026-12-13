@@ -4,7 +4,7 @@ public abstract class AttackingPlant : Plant
     protected DetectTarget detectTarget;
     private Health currentTarget;
     private bool canAttack;
-    protected Health CurrentTarget => currentTarget;
+    protected Health CurrentTrget => currentTarget;
     protected override void Awake()
     {
         base.Awake();
@@ -29,7 +29,7 @@ public abstract class AttackingPlant : Plant
         detectTarget.SetActive(activate);
         detectTarget.OnTargetDetected -= OnTargetDetected;
         if (activate)
-            detectTarget.OnTargetDetected += OnTargetDetected;
+        detectTarget.OnTargetDetected += OnTargetDetected;
     }
     private void OnTargetDetected(Health target)
     {

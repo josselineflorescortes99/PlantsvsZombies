@@ -10,7 +10,6 @@ public class Lane : MonoBehaviour
     public Transform LaneStart => laneStart;
     public Transform GetRandomZone()
     {
-        return zones[Random.Range(0, zones.Length)];
+        return zones[Random.Range(0,zones.Length)];
     }
 }
- 

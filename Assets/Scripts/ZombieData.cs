@@ -12,7 +12,7 @@ public class ZombieData : ScriptableObject
     public GameObject attackParticles;
     public GameObject deathParticles;
     public string attackSound;
-    public string deathSound;
+    public string  deathSound;
     public string appearSound;
     public string hitSound;
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
- 
+using System.Collections.Generic;
+
 public class CardsManager : MonoBehaviour
 {
     [SerializeField]
@@ -20,4 +21,5 @@ public class CardsManager : MonoBehaviour
             card.onPlantBought += plantCreator.SetObjectToPlace;
         }
     }
+
 }

@@ -34,7 +34,7 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
       spawnTime: 7
       laneIndex: 2
-    - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
+    - enemyPrefab: {fileID: 482496884535371635, guid: baf64f5d2daeaa14eacedfce663249da, type: 3}
       spawnTime: 6
       laneIndex: 3
     - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
@@ -43,6 +43,7 @@ MonoBehaviour:
     cardLevels:
     - {fileID: 7634565565999974025, guid: aef79e4d89fbc5a4f818ca895e19297f, type: 3}
     - {fileID: 7908816401508962196, guid: c7495cdd3277a1c458e66bb63333d312, type: 3}
+    - {fileID: 1460874142256320192, guid: 772206664b8cfe84fb97d514798a84c0, type: 3}
     skyboxMaterial: {fileID: 2100000, guid: 80fa4f34db87aad4d93c45188b19bfd6, type: 2}
   - enemies:
     - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
@@ -51,7 +52,7 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
       spawnTime: 5
       laneIndex: 2
-    - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
+    - enemyPrefab: {fileID: 482496884535371635, guid: baf64f5d2daeaa14eacedfce663249da, type: 3}
       spawnTime: 7
       laneIndex: 3
     - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
@@ -60,31 +61,32 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
       spawnTime: 10
       laneIndex: 0
-    - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
+    - enemyPrefab: {fileID: 482496884535371635, guid: baf64f5d2daeaa14eacedfce663249da, type: 3}
       spawnTime: 12
       laneIndex: 2
     cardLevels:
     - {fileID: 7634565565999974025, guid: aef79e4d89fbc5a4f818ca895e19297f, type: 3}
     - {fileID: 7908816401508962196, guid: c7495cdd3277a1c458e66bb63333d312, type: 3}
     - {fileID: 1460874142256320192, guid: 772206664b8cfe84fb97d514798a84c0, type: 3}
+    - {fileID: 9074041967516929381, guid: 1a32eba6566aab04781b9e87818619e4, type: 3}
     skyboxMaterial: {fileID: 2100000, guid: 48d4f62e2d5af1643a431d2f4b07ccbb, type: 2}
   - enemies:
     - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
       spawnTime: 4
       laneIndex: 1
-    - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
+    - enemyPrefab: {fileID: 482496884535371635, guid: baf64f5d2daeaa14eacedfce663249da, type: 3}
       spawnTime: 6
       laneIndex: 2
     - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
       spawnTime: 9
       laneIndex: 3
-    - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
+    - enemyPrefab: {fileID: 1750904483136422986, guid: e63342877ec45ad40b757c79c119a6e3, type: 3}
       spawnTime: 12
       laneIndex: 0
     - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
       spawnTime: 13
       laneIndex: 4
-    - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
+    - enemyPrefab: {fileID: 482496884535371635, guid: baf64f5d2daeaa14eacedfce663249da, type: 3}
       spawnTime: 15
       laneIndex: 0
     - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
@@ -94,5 +96,43 @@ MonoBehaviour:
     - {fileID: 7634565565999974025, guid: aef79e4d89fbc5a4f818ca895e19297f, type: 3}
     - {fileID: 7908816401508962196, guid: c7495cdd3277a1c458e66bb63333d312, type: 3}
     - {fileID: 1460874142256320192, guid: 772206664b8cfe84fb97d514798a84c0, type: 3}
+    - {fileID: 9074041967516929381, guid: 1a32eba6566aab04781b9e87818619e4, type: 3}
+    - {fileID: 6662877370784774405, guid: 29a67242850b29f4dbce70d97782b4d2, type: 3}
     skyboxMaterial: {fileID: 2100000, guid: 42dc3b9b0dd2040fc9ef0182fdea0e50, type: 2}
+  - enemies:
+    - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
+      spawnTime: 4
+      laneIndex: 1
+    - enemyPrefab: {fileID: 1750904483136422986, guid: e63342877ec45ad40b757c79c119a6e3, type: 3}
+      spawnTime: 6
+      laneIndex: 2
+    - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
+      spawnTime: 9
+      laneIndex: 3
+    - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
+      spawnTime: 12
+      laneIndex: 0
+    - enemyPrefab: {fileID: 482496884535371635, guid: baf64f5d2daeaa14eacedfce663249da, type: 3}
+      spawnTime: 13
+      laneIndex: 4
+    - enemyPrefab: {fileID: 6256702323066494095, guid: 47db7cda96c203049b1e3b59625fc733, type: 3}
+      spawnTime: 15
+      laneIndex: 0
+    - enemyPrefab: {fileID: 1750904483136422986, guid: e63342877ec45ad40b757c79c119a6e3, type: 3}
+      spawnTime: 17
+      laneIndex: 2
+    - enemyPrefab: {fileID: 8693175900750193863, guid: 9641e7bf402d93e44a9b6e76569578a4, type: 3}
+      spawnTime: 22
+      laneIndex: 3
+    - enemyPrefab: {fileID: 482496884535371635, guid: baf64f5d2daeaa14eacedfce663249da, type: 3}
+      spawnTime: 25
+      laneIndex: 0
+    cardLevels:
+    - {fileID: 7634565565999974025, guid: aef79e4d89fbc5a4f818ca895e19297f, type: 3}
+    - {fileID: 7908816401508962196, guid: c7495cdd3277a1c458e66bb63333d312, type: 3}
+    - {fileID: 1460874142256320192, guid: 772206664b8cfe84fb97d514798a84c0, type: 3}
+    - {fileID: 9074041967516929381, guid: 1a32eba6566aab04781b9e87818619e4, type: 3}
+    - {fileID: 6662877370784774405, guid: 29a67242850b29f4dbce70d97782b4d2, type: 3}
+    - {fileID: 3657003872565388471, guid: f9a69dea38bca8940ab4dac01a2ee93d, type: 3}
+    skyboxMaterial: {fileID: 2100000, guid: 44d0573bf6d91e447b62f3aff840f2ae, type: 2}
   currentIndex: 0

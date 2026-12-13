@@ -5,7 +5,7 @@ public class SunManager : MonoBehaviour
     [SerializeField]
     private TMPro.TextMeshProUGUI sunText;
     private int currentSun;
-    private void Start()
+    private void Start() 
     {
         Initialize();
     }
@@ -23,11 +23,11 @@ public class SunManager : MonoBehaviour
         currentSun += amount;
         UpdateSunText();
     }
-    public bool HasEnoughSun(int amount)
+public bool HasEnoughSun(int amount)
     {
         return currentSun >= amount;
     }
-    public void SpendSun(int amount)
+public void SpendSun(int amount)
     {
         currentSun -= amount;
         UpdateSunText();

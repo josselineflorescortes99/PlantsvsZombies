@@ -9,5 +9,3 @@ public class FlowerData : PlantData
     public int sunAmount;
     public GameObject sunParticlePrefab;
 }
- 
- 

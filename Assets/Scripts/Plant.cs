@@ -16,9 +16,7 @@ public class Plant : Character
         if (zone != null)
         {
             zone.IsOccupied = false;
-            zone= null;
+            zone = null;
         }
     }
 }
- 
- 

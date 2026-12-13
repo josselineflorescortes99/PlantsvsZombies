@@ -9,34 +9,69 @@ public class Health : MonoBehaviour
     [SerializeField]
     private UnityEvent onDeath;
     [SerializeField]
-    private UnityEvent onTakeDamage;
-    private float currentHealth;
+    private UnityEvent OnTakeDamage;
+    [SerializeField]
+    private LossHealthEvent[] lossHealthEvents;
+    private float CurrentHealth;
     private float maxHealth;
-    public bool IsDead => currentHealth <= 0;
+    public bool IsDead => CurrentHealth <= 0;
     public void SetMaxHealth(float health)
     {
         maxHealth = health;
     }
     public void Initialize()
     {
-        currentHealth = maxHealth;
+        InitializeLossHealthEvents();
+        CurrentHealth = maxHealth;
         UpdateHealthSlider();
     }
     private void UpdateHealthSlider()
     {
-        healthSlider.value = currentHealth / maxHealth;
+        healthSlider.value = CurrentHealth / maxHealth;
+    }
+    public void Die()
+    {
+        TakeDamage(CurrentHealth);
     }
     public void TakeDamage(float damage)
     {
-        currentHealth -= damage;
-        onTakeDamage?.Invoke();
-        if (currentHealth <= 0)
+        CurrentHealth -= damage;
+        OnTakeDamage?.Invoke();
+        if (CurrentHealth <= 0)
         {
-            currentHealth = 0;
+            CurrentHealth = 0;
             onDeath?.Invoke();
         }
         UpdateHealthSlider();
+        CheckLossHealthEvents();
+    }
+    public void CheckLossHealthEvents()
+    {
+        foreach (var lossHealthEvent in lossHealthEvents)
+        {
+            if (!lossHealthEvent.hasTriggered && 
+            CurrentHealth / maxHealth <=lossHealthEvent.healthPercentage
+            && !IsDead)
+            {
+                lossHealthEvent.hasTriggered = true;
+                lossHealthEvent.onHealthLost?.Invoke();
+            }
+        }
+    }
+    public void InitializeLossHealthEvents()
+    {
+        foreach (var lossHealthEvent in lossHealthEvents)
+        {
+            lossHealthEvent.hasTriggered = false;
+        }
     }
 }
- 
- 
+[System.Serializable]
+public class LossHealthEvent
+{
+    [Range(0f, 1f)]
+    public float healthPercentage;
+    public UnityEvent onHealthLost;
+    [HideInInspector]
+    public bool hasTriggered;
+}

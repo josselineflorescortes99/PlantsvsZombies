@@ -47,10 +47,10 @@ public class Peashooter : AttackingPlant
                 bullet.SetActive(true);
                 if (i != shooterPlantData.numberOfBullets - 1)
                 {
-                     yield return new WaitForSeconds(shooterPlantData.shotBulletsDelay);
+                    yield return new WaitForSeconds(shooterPlantData.shotBulletsDelay);
                 }
-            }    
-        }    
+            }
+        }
         yield return new WaitForSeconds(shooterPlantData.fireRate);
         SetCanAttack(true);
     }
@@ -60,4 +60,3 @@ public class Peashooter : AttackingPlant
         base.Die();
     }
 }
- 

@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
- 
+
 public class LevelManager : MonoBehaviour
 {
     [SerializeField]
@@ -18,9 +18,12 @@ public class LevelManager : MonoBehaviour
     public void Initialize()
     {
         onLevelStart?.Invoke();
-        enemiesManager.SpawnEnemies(levelsData.CurrentLevel.enemies);
+        LevelData currentLevel = levelsData.CurrentLevel;
+        enemiesManager.SpawnEnemies(currentLevel.enemies);
+        cardsManager.SetCards(currentLevel.cardLevels);
+        skyboxManager.SetSkybox(currentLevel.skyboxMaterial);
     }
-    public void CompleteLevel()
+    public void CompletLevel()
     {
         onLevelComplete?.Invoke();
     }

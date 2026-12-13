@@ -15,5 +15,3 @@ public class Wallnut : Plant
         health.Initialize();
     }
 }
- 
- 

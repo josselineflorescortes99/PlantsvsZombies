@@ -1,8 +1,8 @@
 using UnityEngine;
 using System.Collections;
  
- [RequireComponent(typeof(Blink))]
- [RequireComponent(typeof(Health))]
+[RequireComponent(typeof(Blink))]
+[RequireComponent(typeof(Health))]
 public class Character : MonoBehaviour
 {
     protected Health health;
@@ -38,11 +38,10 @@ public class Character : MonoBehaviour
     }
     private IEnumerator DieCoroutine()
     {
-        characterAnimator.Play("Death", 0, 0f);
+        characterAnimator.Play("Die", 0, 0f);
         yield return characterAnimator.WaitForCurrentAnimation();
         blink.StartBlink(blinkDuration);
         yield return new WaitForSeconds(blinkDuration);
         gameObject.SetActive(false);
     }
 }
- 

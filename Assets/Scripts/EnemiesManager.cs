@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
 using System.Collections.Generic;
-
+ 
 public class EnemiesManager : MonoBehaviour
 {
     [SerializeField]
@@ -15,7 +15,7 @@ public class EnemiesManager : MonoBehaviour
     private int currentEnemiesNumber;
     public void SpawnEnemies(EnemyData[] enemies)
     {
-        currentEnemiesNumber = enemies.Length;
+        currentEnemiesNumber = 0;
         foreach (EnemyData enemy in enemies)
         {
             StartCoroutine(SpawnEnemy(enemy));
@@ -27,17 +27,28 @@ public class EnemiesManager : MonoBehaviour
         Lane lane = laneManager.GetLane(enemy.laneIndex);
         Zombie zombie = PoolManager.Instance.GetObject(enemy.enemyPrefab,
             lane.LaneStart.position).GetComponent<Zombie>();
-        zombie.onDie += EnemyDied;
-        zombie.onWin += EnemyWon;
-        currentEnemies.Add(zombie);
+            zombie.CurrentLane = enemy.laneIndex;
+            RegisterEnemy(zombie);
         zombie.Initialize();
     }
-    private void EnemyDied(Zombie zombie)
+    public void RegisterEnemy(Zombie zombie)
+    {
+        zombie.onDie += EnemyDied;
+        zombie.onWin += EnemyWon;
+        zombie.RegisterEnemy += RegisterEnemy;
+        currentEnemies.Add(zombie);
+        currentEnemiesNumber++;
+    }
+    private void UnregisterEnemy(Zombie zombie)
     {
         zombie.onDie -= EnemyDied;
         zombie.onWin -= EnemyWon;
         currentEnemies.Remove(zombie);
         currentEnemiesNumber--;
+    }
+    private void EnemyDied(Zombie zombie)
+    {
+        UnregisterEnemy(zombie);
         if (currentEnemiesNumber <= 0)
         {
             onAllEnemiesDefeated?.Invoke();
@@ -52,7 +63,6 @@ public class EnemiesManager : MonoBehaviour
         }
         currentEnemies.Clear();
         currentEnemiesNumber = 0;
-        onEnemiesWin.Invoke();
+        onEnemiesWin?.Invoke();
     }
 }
-

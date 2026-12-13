@@ -16,10 +16,10 @@ public class Flower : Plant
         zoneDetector.Flower = this;
     }
     protected override void OnEnable()
-    {
+    {      
         zoneDetector.DeactivateDetector();
         zones.Clear();
-         base.OnEnable();
+        base.OnEnable();
         SoundManager.instance.Play(flowerData.appearSound);
     }
     public override void Initialize()
@@ -27,13 +27,6 @@ public class Flower : Plant
         base.Initialize();
         zoneDetector.ActivateDetector();
         StartCoroutine(GenerateSun());
-    }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Zone"))
-        {
-            zones.Add(other.transform);
-        }
     }
     private IEnumerator GenerateSun()
     {
@@ -51,7 +44,7 @@ public class Flower : Plant
                 SoundManager.instance.Play(flowerData.attackSound);
                 characterAnimator.Play("Attack", 0, 0f);
                 PoolManager.Instance.GetObject(flowerData.sunParticlePrefab,
-                   transform.position);
+                    transform.position);
             }
         }
     }
@@ -68,6 +61,7 @@ public class Flower : Plant
             zones.Add(zone);
         }
     }
- 
- 
 }
+ 
+ 
+ 

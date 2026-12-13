@@ -1,5 +1,5 @@
 using UnityEngine;
- 
+
 public class PauseScreen : MonoBehaviour
 {
     [SerializeField]
@@ -12,7 +12,7 @@ public class PauseScreen : MonoBehaviour
         Pause();
         pauseScreenAnimator.Play("Show", 0, 0f);
     }
- 
+
     public void HidePauseScreen()
     {
         Resume();
