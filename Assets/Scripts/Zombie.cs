@@ -11,9 +11,10 @@ public class Zombie : Character
     public event Action onWin;
     public event Action<Zombie> RegisterEnemy;
     private bool hasWon;
-    protected bool canAttack;
+    private bool isBeingThrown;
+    private bool canAttack;
     protected int currentLane;
-    public int CurrentLane { set { currentLane = value;}}
+    public int CurrentLane { set { currentLane = value; } }
     private bool isPlayingMovingAction;
     protected void RegisterEnemyZombie(Zombie enemy)
     {
@@ -28,10 +29,10 @@ public class Zombie : Character
     }
     protected IEnumerator PlayMovingAction(string animationName)
     {
-    isPlayingMovingAction = true;
-    characterAnimator.Play(animationName,0,0f);
-    yield return characterAnimator.WaitForCurrentAnimation();
-    isPlayingMovingAction = false;
+        isPlayingMovingAction = true;
+        characterAnimator.Play(animationName);
+        yield return characterAnimator.WaitForCurrentAnimation();
+        isPlayingMovingAction = false;
     }
     public void Win()
     {
@@ -58,12 +59,13 @@ public class Zombie : Character
         health.Initialize();
     }
     public override void Initialize()
-        {
-            base.Initialize();
-            isPlayingMovingAction = false;
-            canAttack = true;
-            ActivateTargetDetection(true);
-        }
+    {
+        base.Initialize();
+        isPlayingMovingAction = false;
+        isBeingThrown = false;
+        canAttack = true;
+        ActivateTargetDetection(true);
+    }
     protected void ActivateTargetDetection(bool isActive)
     {
         detectTarget.SetActive(isActive);
@@ -78,7 +80,8 @@ public class Zombie : Character
     }
     protected virtual void Update()
     {
-        if (health.IsDead || hasWon) return;
+        if (health.IsDead || hasWon || isBeingThrown) return;
+
         if (currentTarget == null)
         {
             Move();
@@ -116,9 +119,9 @@ public class Zombie : Character
     private void Move()
     {
         transform.Translate(Vector3.forward * zombieData.moveSpeed * Time.deltaTime);
-        if(!isPlayingMovingAction)
+        if (!isPlayingMovingAction)
         {
-         characterAnimator.Play("Walk");
+            characterAnimator.Play("Walk");
         }
     }
     private void OnTargetDetected(Health target)
@@ -135,5 +138,17 @@ public class Zombie : Character
             }
         }
         currentTarget = target;
+    }
+    public void SetThrownState(bool thrown, string flyAnimation = "Fly")
+    {
+        isBeingThrown = thrown;
+        characterCollider.enabled = !thrown;
+        ActivateTargetDetection(!thrown);
+
+        if (thrown)
+        {
+            currentTarget = null;
+            characterAnimator.Play(flyAnimation);
+        }
     }
 }

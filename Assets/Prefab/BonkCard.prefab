@@ -306,7 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantCard
   priceText: {fileID: 5866922476229803239}
-  plantPrefab: {fileID: 1742870698385397707, guid: 2f1612ab93a9a94429515971ce6fc086, type: 3}
+  plantPrefab: {fileID: 3270441235224820686, guid: 39291e8e324ceee4390790eba4adf717, type: 3}
 --- !u!114 &4663418924207986599
 MonoBehaviour:
   m_ObjectHideFlags: 0

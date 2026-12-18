@@ -121,7 +121,7 @@ MonoBehaviour:
   zombieData: {fileID: 11400000, guid: f3fc4406eb6f38d469c3694c7633bf61, type: 2}
   prefabZombie: {fileID: 4995928931862754903, guid: fdc608c3b1ee1c742a90e0a9ff9e2917, type: 3}
   targetZone: {fileID: 3552719652407404329}
-  throwTime: 1
+  throwTime: 1.5
 --- !u!65 &1959533265693138673
 BoxCollider:
   m_ObjectHideFlags: 0
