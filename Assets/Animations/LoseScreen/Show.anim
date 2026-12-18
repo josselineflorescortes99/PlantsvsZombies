@@ -215,15 +215,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.6333333
         value: 252.4
-        inSlope: 0
-        outSlope: 0
+        inSlope: -1069.6002
+        outSlope: -1069.6002
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1
-        value: 368
+        value: -15
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -668,15 +668,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.6333333
         value: 252.4
-        inSlope: 0
-        outSlope: 0
+        inSlope: -1069.6002
+        outSlope: -1069.6002
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1
-        value: 368
+        value: -15
         inSlope: 0
         outSlope: 0
         tangentMode: 136
